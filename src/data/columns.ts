@@ -215,8 +215,7 @@ export const columns: readonly ColumnDef[] = [
   { key: 'featured', header: 'Hervorheben', visibility: 'public' },
   // Admin checkbox: project of the city, entered by the alliance (city staff may not use the form themselves).
   { key: 'cityEntry', header: 'Stadt Erlangen', visibility: 'public', aliases: ['Stadt_Erlangen'] },
-  // Admin dropdown after the council sessions (Nov 2026): "vorläufig gerettet", "gerettet bis 2027",
-  // "gerettet bis 2029", "von der Liste entfernt". See src/lib/rescue.ts.
+  // Admin dropdown after the committee sessions: "Gerettet", "Kürzung reduziert", "Gekürzt". See src/lib/rescue.ts.
   // Not just "Status": the sheet already has an internal review column of that name ("Neu – bitte prüfen").
   { key: 'rescue', header: 'Status Sparliste', visibility: 'public' },
 ];

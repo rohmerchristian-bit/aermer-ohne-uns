@@ -23,7 +23,7 @@ export const budgetFacts: BudgetFact[] = [
   { value: '8.483.000 €', label: 'Einsparmöglichkeiten auf der Liste für 2027' },
   { value: '11.813.900 €', label: 'Einsparmöglichkeiten auf der Liste für 2028' },
   { value: '15.043.200 €', label: 'Einsparmöglichkeiten auf der Liste für 2029' },
-  { value: 'Januar 2027', label: 'Der Stadtrat stimmt über die Sparliste ab.' },
+  { value: '21. Januar 2027', label: 'Der Stadtrat entscheidet abschließend über den Haushalt und die Sparliste.' },
 ];
 
 /** Shown below the facts: the list holds more measures than the target requires. */
@@ -54,20 +54,27 @@ export const timeline: TimelineStep[] = [
     text: 'Die Verwaltung bringt die Einsparmöglichkeiten zum Haushaltsentwurf 2027 ein (Vorlage II/056/2026).',
   },
   {
-    date: 'Herbst 2026',
-    title: 'Fachausschüsse und Haushalts-HFPA',
-    text: 'Die Einsparvorschläge werden einzeln abgestimmt. Hier entscheidet sich, was gestrichen wird.',
+    date: '10.–19.11.2026',
+    isoDate: '2026-11-19',
+    title: 'Fachausschüsse',
+    text: 'Sport-, Bau-, Sozial-, Kultur-, Jugendhilfe-, Umwelt- und Bildungsausschuss sowie HFPA begutachten die Einsparvorschläge einzeln.',
   },
   {
     date: '18.11.2026',
     isoDate: '2026-11-18',
     title: 'Kundgebung am Rathausplatz',
-    text: 'Mittwoch, 15:00 Uhr, Rathausplatz Erlangen.',
+    text: 'Das Bündnis #ÄrmerOhneUns ruft zur Kundgebung gegen die Kürzungen auf.',
   },
   {
-    date: 'Januar 2027',
-    isoDate: '2027-01-01',
+    date: '02.12.2026',
+    isoDate: '2026-12-02',
+    title: 'Haupt-, Finanz- und Personalausschuss',
+    text: 'Der HFPA berät die Gutachten der Fachausschüsse. Damit sind die Vorberatungen abgeschlossen.',
+  },
+  {
+    date: '21.01.2027',
+    isoDate: '2027-01-21',
     title: 'Haushalts-Stadtrat',
-    text: 'Der Stadtrat beschließt den Haushalt 2027.',
+    text: 'Der Stadtrat entscheidet abschließend über den Haushalt 2027. Danach muss die Regierung von Mittelfranken ihn genehmigen.',
   },
 ];

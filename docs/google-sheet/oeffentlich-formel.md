@@ -76,17 +76,16 @@ prüfen, ob der Fragetitel dort bekannt ist.
 
 ## Spalte „Status Sparliste“ (nach den Ausschuss- und Stadtratssitzungen)
 
-Zeigt auf der Kachel und auf der Seite der Einrichtung ein schwarzes Band mit Häkchen, z. B.
-„✓ Gerettet bis 2027“. Ist die Kürzung für das gezeigte Jahr vom Tisch, wird der Betrag durchgestrichen.
+Zeigt auf der Kachel und auf der Seite der Einrichtung ein schwarzes Band („Fähnchen“), z. B. „✓ Gerettet“.
 
 1. Im Tab `Formularantworten` ganz rechts (neben „Stadt Erlangen“) eine Spalte mit der Überschrift
    **`Status Sparliste`** anlegen (genau so geschrieben). Nicht nur „Status“ – so heißt schon die interne
    Prüfspalte („Neu – bitte prüfen“), und die soll nicht ins öffentliche Blatt.
-2. Die Spalte markieren → *Einfügen → Drop-down* mit genau diesen vier Werten:
-   - `vorläufig gerettet` – Band, Betrag bleibt stehen
-   - `gerettet bis 2027` – Band, Betrag für 2027 durchgestrichen
-   - `gerettet bis 2029` – Band, Beträge bis 2029 durchgestrichen
-   - `von der Liste entfernt` – Band, Betrag durchgestrichen
+2. Die Spalte markieren → *Einfügen → Drop-down* mit genau diesen drei Werten:
+   - `Gerettet` – Band mit Häkchen, Betrag durchgestrichen
+   - `Kürzung reduziert` – Band mit Pfeil nach unten, Betrag bleibt (den neuen Betrag bei Bedarf in „Betrag_geprüft“ eintragen)
+   - `Gekürzt` – Band mit Kreuz, Betrag bleibt
+   Ältere Werte („vorläufig gerettet“, „gerettet bis 2027/2029“, „von der Liste entfernt“, „Reduziert“) werden weiter erkannt.
 3. Die Formel oben in „SHEET_PUBLIC_CSV“ A1 neu einfügen (sie enthält „Status Sparliste“ schon).
 
 Leer = noch in der Diskussion, die Kachel bleibt wie bisher. Groß-/Kleinschreibung ist egal; andere Werte

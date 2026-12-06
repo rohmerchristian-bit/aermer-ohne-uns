@@ -341,14 +341,14 @@ describe('several projects per organisation', () => {
   it('reads the status after the council sessions and warns about unknown values', () => {
     const result = runPipeline(
       sheet([...keys, 'rescue'], [
-        { entryType: NEW, name: 'Verein', project: 'A', area: 'Kultur & Kunst', rescue: ' Gerettet  bis 2027 ', ...ok },
-        { entryType: MORE, orgSelect: 'Verein', project: 'B', area: 'Kultur & Kunst', rescue: 'von der Liste entfernt', ...ok },
+        { entryType: NEW, name: 'Verein', project: 'A', area: 'Kultur & Kunst', rescue: ' Kürzung  reduziert ', ...ok },
+        { entryType: MORE, orgSelect: 'Verein', project: 'B', area: 'Kultur & Kunst', rescue: 'Gerettet', ...ok },
         { entryType: MORE, orgSelect: 'Verein', project: 'C', area: 'Kultur & Kunst', rescue: '', ...ok },
         { entryType: MORE, orgSelect: 'Verein', project: 'D', area: 'Kultur & Kunst', rescue: 'gerettet!!', ...ok },
       ]),
       OPTIONS,
     );
-    expect(result.projects.map((e) => e.project.rescue)).toEqual(['until2027', 'removed', null, null]);
+    expect(result.projects.map((e) => e.project.rescue)).toEqual(['reduced', 'saved', null, null]);
     expect(result.messages.filter((m) => m.message.includes('Unbekannter Status'))).toHaveLength(1);
   });
 

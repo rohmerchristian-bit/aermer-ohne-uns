@@ -37,8 +37,8 @@ const editorialDemos = [
   .slice(0, 4)
   .map((p) => ({ ...p, cityEntry: true }));
 
-// One tile per status after the council sessions; the last one is also an editorial entry.
-const RESCUE_DEMO: RescueStatus[] = ['provisional', 'until2027', 'until2029', 'removed'];
+// One tile per status after the committee sessions; the last one is also an editorial entry.
+const RESCUE_DEMO: RescueStatus[] = ['saved', 'reduced', 'cut', 'saved'];
 const rescueDemos = [...projects.filter((p) => p.amount !== null && !p.cityEntry).slice(0, 3), ...editorialDemos.slice(0, 1)].map(
   (p, i) => ({ ...p, rescue: RESCUE_DEMO[i]! }),
 );

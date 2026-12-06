@@ -6,7 +6,7 @@ import { getOrganisation, projectsOf } from '../data/index.ts';
 import { AMOUNT_YEAR } from '../data/budget.ts';
 import { formatCut, initials, truncate } from '../lib/format.ts';
 import { amountSourceLabel, percentLabel } from '../lib/amount-label.ts';
-import { RESCUE_LABEL, rescueCovers } from '../lib/rescue.ts';
+import { RESCUE_ICON, RESCUE_LABEL, rescueCovers } from '../lib/rescue.ts';
 import IconFlip from './icons/IconFlip.astro';
 import IconArrow from './icons/IconArrow.astro';
 import IconExternal from './icons/IconExternal.astro';
@@ -70,9 +70,9 @@ const detailHref = url(`/einrichtungen/${p.orgSlug}/${projectsOf(p.orgSlug).leng
       <div class="tile__money">
         {
           p.rescue && (
-            <p class="tile__rescue">
+            <p class={`tile__rescue tile__rescue--${p.rescue}`}>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-                <path d="M3 12.5l6 6L21 6" stroke="currentColor" stroke-width="3.5" fill="none" />
+                <path d={RESCUE_ICON[p.rescue]} stroke="currentColor" stroke-width="3.5" fill="none" />
               </svg>
               {RESCUE_LABEL[p.rescue]}
             </p>

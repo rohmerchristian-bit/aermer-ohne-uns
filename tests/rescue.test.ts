@@ -2,21 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { parseRescue, rescueCovers } from '../src/lib/rescue.ts';
 
 describe('rescue status', () => {
-  it('reads the four dropdown values', () => {
-    expect(parseRescue('vorläufig gerettet')).toBe('provisional');
-    expect(parseRescue('Gerettet bis 2027')).toBe('until2027');
-    expect(parseRescue('gerettet bis 2029')).toBe('until2029');
-    expect(parseRescue('Von der Liste entfernt')).toBe('removed');
+  it('reads the three dropdown values and the older ones', () => {
+    expect(parseRescue('Gerettet')).toBe('saved');
+    expect(parseRescue('Kürzung reduziert')).toBe('reduced');
+    expect(parseRescue('Reduziert')).toBe('reduced');
+    expect(parseRescue('gekürzt')).toBe('cut');
+    expect(parseRescue('gerettet bis 2027')).toBe('saved');
     expect(parseRescue('  ')).toBeNull();
     expect(parseRescue('irgendwas')).toBeUndefined();
   });
 
-  it('strikes the amount only for the years that are safe', () => {
-    expect(rescueCovers('provisional', 2027)).toBe(false);
-    expect(rescueCovers('until2027', 2027)).toBe(true);
-    expect(rescueCovers('until2027', 2028)).toBe(false);
-    expect(rescueCovers('until2029', 2028)).toBe(true);
-    expect(rescueCovers('removed', 2029)).toBe(true);
-    expect(rescueCovers(null, 2027)).toBe(false);
+  it('strikes the amount only when the cut is off the table', () => {
+    expect(rescueCovers('saved')).toBe(true);
+    expect(rescueCovers('reduced')).toBe(false);
+    expect(rescueCovers('cut')).toBe(false);
+    expect(rescueCovers(null)).toBe(false);
   });
 });

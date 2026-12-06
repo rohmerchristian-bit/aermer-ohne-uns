@@ -4,7 +4,7 @@ import { safeName } from '../src/scripts/social/save.ts';
 
 const empty: Fields = {
   area: 'kultur', kicker: '', title: '', subtitle: '', year: '', amount: '', quote: '', text: '',
-  image: '', credit: '', stamp: '', source: '', cta: '', logo: '', editorial: '',
+  image: '', credit: '', stamp: '', source: '', cta: '', logo: '', editorial: '', status: '',
 };
 const assets = { logo: '/brand/logo.png' };
 

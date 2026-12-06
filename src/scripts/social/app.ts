@@ -14,6 +14,7 @@ interface ProjectData {
   amount: number | null;
   laterCut: { year: number; value: number } | null;
   cityEntry: boolean;
+  rescue: string | null;
   nonMonetary: string | null;
   quote: string | null;
   consequences: string | null;
@@ -42,8 +43,9 @@ interface Data {
 
 const SAVINGS_YEARS = [2026, 2027, 2028, 2029, 2030];
 
-const FIELD_UI: Record<FieldId, { label: string; kind: 'text' | 'textarea' | 'area' | 'image' | 'check'; hint?: string }> = {
+const FIELD_UI: Record<FieldId, { label: string; kind: 'text' | 'textarea' | 'area' | 'image' | 'check' | 'status'; hint?: string }> = {
   area: { label: 'Farbe (Bereich)', kind: 'area' },
+  status: { label: 'Fähnchen (Stand nach den Ausschüssen)', kind: 'status' },
   editorial: { label: 'Redaktioneller Eintrag (grau, schraffierter Rand)', kind: 'check' },
   kicker: { label: 'Kleine Überschrift', kind: 'text' },
   title: { label: 'Titel', kind: 'textarea', hint: 'Mit Enter eine neue Zeile beginnen.' },
@@ -62,7 +64,7 @@ const FIELD_UI: Record<FieldId, { label: string; kind: 'text' | 'textarea' | 'ar
 
 const EMPTY: Fields = {
   area: 'kultur', kicker: '', title: '', subtitle: '', year: '', amount: '', quote: '', text: '',
-  image: '', credit: '', stamp: '', source: '', cta: '', logo: '', editorial: '',
+  image: '', credit: '', stamp: '', source: '', cta: '', logo: '', editorial: '', status: '',
 };
 
 const $ = <T extends Element>(root: ParentNode, selector: string) => root.querySelector<T>(selector)!;
@@ -103,6 +105,7 @@ export function start(): void {
       subtitle,
       year,
       editorial: p.cityEntry ? '1' : '',
+      status: p.rescue ?? '',
       amount,
       quote: p.quote ?? '',
       text: p.consequences ?? '',
@@ -266,6 +269,12 @@ export function start(): void {
         if (ui.kind === 'area') {
           return `<label class="field"><span>${ui.label}</span><select data-field="area">${data.areas
             .map((a) => `<option value="${a.slug}" ${a.slug === f.area ? 'selected' : ''}>${esc(a.label)}</option>`)
+            .join('')}</select></label>`;
+        }
+        if (ui.kind === 'status') {
+          const options = [['', 'Kein Fähnchen'], ['saved', 'Gerettet'], ['reduced', 'Kürzung reduziert'], ['cut', 'Gekürzt']];
+          return `<label class="field"><span>${ui.label}</span><select data-field="status">${options
+            .map(([v, l]) => `<option value="${v}" ${v === f.status ? 'selected' : ''}>${l}</option>`)
             .join('')}</select></label>`;
         }
         if (ui.kind === 'check') {

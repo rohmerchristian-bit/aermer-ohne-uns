@@ -1,3 +1,4 @@
+import { RESCUE_ICON, RESCUE_LABEL, type RescueStatus } from '../../lib/rescue.ts';
 // The eight approved layouts of the social post creator (approved 28.10.2026).
 // Each template turns the editable fields into the HTML of one artboard (1080 px wide).
 // Styles live in src/styles/social.css; text marked with data-fit shrinks until it fits its box.
@@ -16,6 +17,8 @@ export type FieldId =
   | 'stamp'
   | 'source'
   | 'cta'
+  /** Outcome after the committee sessions: "", "saved", "reduced" or "cut" (band like on the website). */
+  | 'status'
   /** "1": editorial entry of the alliance (grey with hatched frame, like the tile on the website). */
   | 'editorial'
   /** Not an input: "1" if the image is a logo (shown whole instead of cropped). */
@@ -67,6 +70,15 @@ const inYear = (v: string) => (/^ab\s/i.test(v) ? v : `im Jahr ${v}`);
 const edClass = (f: Fields) => (f.editorial ? ' is-editorial' : '');
 const edTab = (f: Fields) => (f.editorial ? '<span class="edtab">Redaktioneller Eintrag</span>' : '');
 
+/** Band ("Fähnchen") with the outcome after the committee sessions, as on the website tile. */
+const statusBand = (f: Fields, extra = '') => {
+  const s = f.status as RescueStatus | '';
+  if (!s || !(s in RESCUE_LABEL)) return '';
+  return `<div class="sband sband--${s} ${extra}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${RESCUE_ICON[s]}" stroke="currentColor" stroke-width="3.5" fill="none"/></svg>${esc(RESCUE_LABEL[s])}</div>`;
+};
+/** Amount crossed out when the cut is off the table. */
+const struck = (f: Fields) => (f.status === 'saved' ? ' is-struck' : '');
+
 const image = (f: Fields, cls: string) =>
   `<div class="${cls}${f.logo ? ' is-logo' : ''}">${f.image ? `<img src="${esc(f.image)}" alt="">` : '<span class="noimg">Bild wählen</span>'}${opt(
     f.credit,
@@ -80,7 +92,7 @@ export const templates: Template[] = [
     format: 'post',
     source: 'project',
     description: 'Bereichsfarbe, Kürzung riesig',
-    fields: ['area', 'editorial', 'kicker', 'title', 'subtitle', 'year', 'amount', 'cta'],
+    fields: ['area', 'status', 'editorial', 'kicker', 'title', 'subtitle', 'year', 'amount', 'cta'],
     render: (f, a) => `
       <div class="art post-amount${edClass(f)}" data-area="${esc(f.area)}">
         <div class="head">
@@ -90,8 +102,9 @@ export const templates: Template[] = [
         </div>
         ${edTab(f)}
         <div class="pa__bottom">
+          ${statusBand(f)}
           ${yearTab(f)}
-          <div class="pa__amount" data-fit="250:110" data-fit-line>${t(f.amount)}</div>
+          <div class="pa__amount${struck(f)}" data-fit="250:110" data-fit-line>${t(f.amount)}</div>
           ${opt(f.cta, (v) => `<div class="foot">${v}</div>`)}
         </div>
       </div>`,
@@ -102,7 +115,7 @@ export const templates: Template[] = [
     format: 'post',
     source: 'project',
     description: 'Papierweiß, das Zitat im Mittelpunkt',
-    fields: ['area', 'editorial', 'quote', 'subtitle', 'amount', 'year'],
+    fields: ['area', 'status', 'editorial', 'quote', 'subtitle', 'amount', 'year'],
     render: (f, a) => `
       <div class="art post-quote${edClass(f)}" data-area="${esc(f.area)}">
         ${edTab(f)}
@@ -111,7 +124,8 @@ export const templates: Template[] = [
         <div class="pq__text" data-fit="96:44">${t(f.quote)}</div>
         ${opt(f.subtitle, (v) => `<div class="pq__who">— ${v}</div>`)}
         <div class="pq__bottom">
-          ${opt(f.amount, (v) => `<span class="chip">${v}${f.year.trim() ? ` ${inYear(t(f.year))}` : ''}</span>`)}
+          ${statusBand(f, 'sband--chip')}
+          ${opt(f.amount, (v) => `<span class="chip${struck(f)}">${v}${f.year.trim() ? ` ${inYear(t(f.year))}` : ''}</span>`)}
           ${badge(a)}
         </div>
       </div>`,
@@ -122,7 +136,7 @@ export const templates: Template[] = [
     format: 'post',
     source: 'project',
     description: 'Foto oben, Farbblock mit Kürzung',
-    fields: ['area', 'editorial', 'image', 'credit', 'kicker', 'title', 'amount', 'year'],
+    fields: ['area', 'status', 'editorial', 'image', 'credit', 'kicker', 'title', 'amount', 'year'],
     render: (f, a) => `
       <div class="art post-photo${edClass(f)}" data-area="${esc(f.area)}">
         ${image(f, 'pp__img')}
@@ -130,7 +144,8 @@ export const templates: Template[] = [
           ${edTab(f)}
           <span class="k">${t(f.kicker)}</span>
           <div class="pp__name" data-fit="110:56">${t(f.title)}</div>
-          <div class="pp__amount" data-fit="150:80" data-fit-line>${t(f.amount)}${opt(f.year, (v) => ` <small>${inYear(v)}</small>`)}</div>
+          ${statusBand(f)}
+          <div class="pp__amount" data-fit="150:80" data-fit-line><span class="${struck(f).trim()}">${t(f.amount)}</span>${opt(f.year, (v) => ` <small>${inYear(v)}</small>`)}</div>
         </div>
         ${badge(a, 'pp__badge')}
       </div>`,
@@ -156,7 +171,7 @@ export const templates: Template[] = [
     format: 'story',
     source: 'project',
     description: 'Bereichsfarbe, Kürzung und kurzes Zitat',
-    fields: ['area', 'editorial', 'kicker', 'title', 'subtitle', 'year', 'amount', 'quote', 'cta'],
+    fields: ['area', 'status', 'editorial', 'kicker', 'title', 'subtitle', 'year', 'amount', 'quote', 'cta'],
     render: (f, a) => `
       <div class="art story-amount${edClass(f)}" data-area="${esc(f.area)}">
         <img class="sa__logo" src="${a.logo}" alt="">
@@ -167,8 +182,9 @@ export const templates: Template[] = [
         </div>
         ${edTab(f)}
         <div class="sa__money">
+          ${statusBand(f)}
           ${yearTab(f)}
-          <div class="sa__amount" data-fit="230:110" data-fit-line>${t(f.amount)}</div>
+          <div class="sa__amount${struck(f)}" data-fit="230:110" data-fit-line>${t(f.amount)}</div>
         </div>
         ${opt(f.quote, (v) => `<div class="sa__quote" data-fit="52:30">„${v}“</div>`)}
         ${opt(f.cta, (v) => `<div class="cta">${v}</div>`)}
@@ -180,7 +196,7 @@ export const templates: Template[] = [
     format: 'story',
     source: 'project',
     description: 'Foto oben, Zitat und Kürzung darunter',
-    fields: ['area', 'editorial', 'image', 'credit', 'kicker', 'quote', 'year', 'amount', 'cta'],
+    fields: ['area', 'status', 'editorial', 'image', 'credit', 'kicker', 'quote', 'year', 'amount', 'cta'],
     render: (f) => `
       <div class="art story-photo${edClass(f)}" data-area="${esc(f.area)}">
         ${image(f, 'sp__img')}
@@ -188,7 +204,8 @@ export const templates: Template[] = [
           ${edTab(f)}
           <span class="k">${t(f.kicker)}</span>
           <div class="sp__quote" data-fit="84:40">${f.quote.trim() ? `„${t(f.quote)}“` : ''}</div>
-          <div class="sp__amount">${yearTab(f, 'dark')} <span data-fit="90:50" data-fit-line>${t(f.amount)}</span></div>
+          ${statusBand(f)}
+          <div class="sp__amount">${yearTab(f, 'dark')} <span class="${struck(f).trim()}" data-fit="90:50" data-fit-line>${t(f.amount)}</span></div>
         </div>
         ${opt(f.cta, (v) => `<div class="cta">${v}</div>`)}
       </div>`,

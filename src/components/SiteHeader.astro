@@ -2,6 +2,7 @@
 import { stripBase, url } from '../lib/paths.ts';
 import { settings } from '../data/index.ts';
 import { demoActive } from '../lib/demo.ts';
+import { noticeCurrent } from '../lib/notice.ts';
 import DemoInfo from './DemoInfo.astro';
 
 // Main navigation. Works without JavaScript: links wrap below the logo on small screens.
@@ -14,14 +15,16 @@ const items = [
 const isCurrent = (href: string) => path === href || path.startsWith(href);
 // COMING_SOON=1: only the coming-soon page and the legal pages are online – no links to other pages.
 const comingSoon = process.env.COMING_SOON === '1';
-const showDemo = Boolean(settings.notice) && demoActive();
+// A notice that names a past day (e.g. the rally on 18.11.) is no longer shown.
+const notice = noticeCurrent(settings.notice) ? settings.notice : null;
+const showDemo = Boolean(notice) && demoActive();
 ---
 
 {
-  settings.notice && (
+  notice && (
     <aside class="notice" aria-label="Aktueller Hinweis">
       <p class="container notice__text">
-        <span>{settings.notice}</span>
+        <span>{notice}</span>
         {showDemo && (
           <button type="button" class="notice__more" popovertarget="demo-info">
             Mehr dazu
